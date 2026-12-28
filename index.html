@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SNIPEX</title>
+  <meta name="description" content="ببساطة شاهد إعلانات واحصل على نقاط، وأكثر ثلاثة أشخاص يجمعون نقاطاً لهم جوائز داخل لعبة Blood Strike." />
+  <meta name="theme-color" content="#0b0b0d" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:#0b0b0d;--sf:#141418;--sf2:#1a1a20;--sfh:#212129;--red:#ff1e2d;--rd:#e50914;--rs:rgba(255,30,45,.13);--bd:rgba(255,255,255,.08);--bdr:rgba(255,30,45,.34);--tx:#f5f5f7;--mu:#a1a1aa;--dm:#71717a;--ok:#22c55e;--rad:18px;--rsm:12px}
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0;padding:0;min-height:100%}
+    body{font-family:"Cairo",system-ui,-apple-system,sans-serif;background:linear-gradient(180deg,#16090b 0%,#0b0b0d 240px,#0b0b0d 100%);color:var(--tx);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    button,input,textarea,a{font-family:inherit;color:inherit}
+    button{cursor:pointer;border:none;background:none}
+    button:disabled{cursor:not-allowed;opacity:.6}
+    .hidden{display:none!important}
+    .tab{font-variant-numeric:tabular-nums}
+    .wm{font-family:"Orbitron","Cairo",sans-serif;font-weight:900;letter-spacing:.12em;color:#ff2636;text-shadow:0 0 10px rgba(255,30,45,.45);line-height:1;margin:0}
+    .wm-lg{font-size:clamp(2.2rem,8vw,3.1rem)}
+    .wm-sm{font-size:1.15rem;letter-spacing:.1em}
+    .emblem-wrap{width:136px;height:136px;margin:0 auto 14px;border-radius:50%;padding:4px;background:linear-gradient(180deg,rgba(255,30,45,.75),rgba(229,9,20,.2));box-shadow:0 0 16px rgba(255,30,45,.2);display:flex;align-items:center;justify-content:center}
+    .logo-lg{width:128px;height:128px;border-radius:50%;display:block}
+    .logo-sm{width:34px;height:34px;border-radius:50%;display:block;flex-shrink:0;border:1px solid var(--bdr)}
+    .login-shell{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+    .login-card{width:100%;max-width:430px;background:var(--sf);border:1px solid var(--bdr);border-radius:24px;padding:28px 22px 24px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+    .brand-c{text-align:center;margin-bottom:20px}
+    .tagline{margin:10px auto 0;max-width:36ch;font-size:.86rem;line-height:1.6;color:var(--mu)}
+    .stack{display:flex;flex-direction:column;gap:11px}
+    .field{display:flex;flex-direction:column;gap:4px}
+    .lbl{font-size:.78rem;font-weight:600;color:var(--mu)}
+    .inp,.ta{width:100%;min-height:46px;border-radius:var(--rsm);background:var(--sf2);border:1px solid var(--bd);padding:10px 13px;font-size:.93rem;outline:none}
+    .inp:focus,.ta:focus{border-color:var(--red)}
+    .ta{min-height:104px;resize:vertical}
+    .btn-p{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:12px 18px;border-radius:var(--rsm);background:var(--rd);border:1px solid rgba(255,80,92,.4);color:#fff;font-size:.95rem;font-weight:700;text-decoration:none;white-space:nowrap}
+    .btn-p:hover:not(:disabled){background:var(--red)}
+    .btn-p.pend{opacity:.65;pointer-events:none;background:#7f1d24}
+    .btn-s{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:10px 14px;border-radius:var(--rsm);background:var(--sf2);border:1px solid var(--bd);font-size:.87rem;font-weight:600;white-space:nowrap}
+    .btn-s:hover:not(:disabled){background:var(--sfh)}
+    .btn-g{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 12px;border-radius:10px;background:var(--sf2);border:1px solid var(--bd);font-size:.8rem;font-weight:600;white-space:nowrap;flex-shrink:0}
+    .btn-gr{border-color:var(--bdr);color:#ff6b75;background:var(--rs)}
+    .btn-edit{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--bdr);background:var(--rs);color:#ff6b75;font-size:.73rem;font-weight:700;white-space:nowrap}
+    .msg{min-height:1.2rem;font-size:.81rem;text-align:center}.err{color:#ff6b75}.ok{color:var(--ok)}.mut{color:var(--mu)}
+    .notice{margin-top:12px;padding:10px 12px;border-radius:var(--rsm);border:1px solid rgba(255,30,45,.36);background:rgba(255,30,45,.09);color:#ff858d;font-size:.82rem;text-align:center}
+    .notice small{display:block;margin-top:3px;color:var(--mu);font-size:.75rem}
+    .foot{margin:12px 0 0;font-size:.75rem;color:var(--dm);text-align:center}
+    .app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+    .top{position:sticky;top:0;z-index:30;background:#0d0d11;border-bottom:1px solid var(--bd)}
+    .top-in{max-width:1100px;margin:0 auto;height:56px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .row{display:flex;align-items:center;gap:8px;min-width:0}
+    .main{width:100%;max-width:1100px;margin:0 auto;padding:14px 14px 88px;flex:1}
+    .strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--bd)}
+    .strip p{margin:0;font-size:.82rem;color:var(--mu)}.strip span{font-size:.76rem;color:var(--dm);white-space:nowrap}
+    .grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+    .col{display:flex;flex-direction:column;gap:14px;min-width:0}
+    .card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rad);padding:16px;contain:layout style}.card-r{border-color:var(--bdr)}
+    .p-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--bd)}
+    .p-info{min-width:0;flex:1}.p-name{margin:0;font-size:1.12rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .p-idrow{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:4px}.p-id{font-size:.8rem;color:var(--mu)}
+    .p-mail{font-size:.76rem;color:var(--dm);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .s-meta{text-align:left;flex-shrink:0}.s-lbl{font-size:.7rem;color:var(--dm)}.s-val{font-size:.84rem;font-weight:700;color:#ff6b75}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+    .stat{background:var(--sf2);border:1px solid var(--bd);border-radius:14px;padding:12px}.stat-l{font-size:.74rem;color:var(--mu)}.stat-v{font-size:1.4rem;font-weight:800;margin-top:2px}.stat-r{color:#ff2636}
+    .bar{height:5px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}.bar-f{height:100%;width:0%;background:var(--red);border-radius:99px}
+    .ad-acts{display:flex;flex-direction:column;gap:9px}.ad-rule{margin:0;font-size:.76rem;color:var(--dm);text-align:center}
+    .prize{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;background:var(--sf);border:1px solid var(--bd)}.prize b{display:block;font-size:.85rem}.prize small{color:var(--mu);font-size:.76rem}
+    .ranks{display:flex;gap:8px;font-weight:800;font-size:.85rem}.r1{color:#fbbf24}.r2{color:#d4d4d8}.r3{color:#fb923c}
+    .ptabs{display:none;gap:6px;padding:4px;background:var(--sf2);border:1px solid var(--bd);border-radius:12px}
+    .ptab{flex:1;min-height:40px;border-radius:9px;font-size:.88rem;font-weight:700;color:var(--mu)}.ptab.active{background:var(--rs);color:#fff;border:1px solid var(--bdr)}
+    .sh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--bd);flex-shrink:0}.sh h3{margin:0;font-size:.98rem;font-weight:800}.sh-meta{font-size:.75rem;color:var(--dm);white-space:nowrap}
+    .blist{display:flex;flex-direction:column;gap:8px;max-height:440px;overflow-y:auto;-webkit-overflow-scrolling:touch;contain:layout style}
+    .brow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:var(--sf2);border:1px solid var(--bd)}.brow.me{border-color:var(--bdr);background:rgba(255,30,45,.08)}
+    .brank{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.06);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;flex-shrink:0}
+    .brank.t1{background:rgba(251,191,36,.18);color:#fbbf24}.brank.t2{background:rgba(212,212,216,.16);color:#e4e4e7}.brank.t3{background:rgba(251,146,60,.18);color:#fb923c}
+    .binfo{min-width:0;flex:1}.bname{font-size:.88rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bid{font-size:.72rem;color:var(--dm)}.bpts{font-size:.95rem;font-weight:800;color:#ff4d59;white-space:nowrap}
+    .empty{text-align:center;padding:32px 16px;color:var(--dm);font-size:.86rem}
+    .chat-card{display:flex;flex-direction:column;height:calc(100vh - 158px);height:calc(100dvh - 158px);min-height:62vh;max-height:calc(100vh - 136px);max-height:calc(100dvh - 136px);padding:14px 12px 12px;overflow:hidden}
+    .chat-hinfo{display:flex;flex-direction:column;gap:2px;min-width:0}.chat-hint{font-size:.7rem;color:var(--dm)}
+    .chat-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:9px;padding:6px 2px 10px;-webkit-overflow-scrolling:touch;contain:layout style}
+    .cm{display:flex;flex-direction:column;max-width:88%;padding:9px 12px;border-radius:14px;background:var(--sf2);border:1px solid var(--bd);align-self:flex-end;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;transition:transform .1s ease,opacity .1s ease}
+    .cm.mine{align-self:flex-start;background:rgba(255,30,45,.12);border-color:var(--bdr)}
+    .cm.tome{background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.55)}
+    .cm.press{transform:scale(.985);opacity:.85}
+    .c-badge{display:inline-flex;align-self:flex-start;margin-bottom:5px;padding:2px 8px;border-radius:6px;font-size:.67rem;font-weight:700;color:#ff8b94;background:rgba(255,30,45,.16);border:1px solid rgba(255,30,45,.35)}
+    .c-quote{display:flex;flex-direction:column;gap:1px;margin-bottom:6px;padding:5px 8px;border-radius:8px;background:rgba(255,255,255,.045);border-right:3px solid rgba(255,30,45,.65);max-width:100%;overflow:hidden}
+    .cm.tome .c-quote{background:rgba(250,204,21,.09);border-right-color:rgba(250,204,21,.85)}
+    .c-qs{font-size:.69rem;font-weight:700;color:#ff8b94;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cm.tome .c-qs{color:#fde047}
+    .c-qt{font-size:.74rem;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .cm-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:3px}
+    .cm-s{font-size:.77rem;font-weight:700;color:#ff6b75}.cm:not(.mine) .cm-s{color:var(--tx)}.cm.tome .cm-s{color:#fde047}
+    .cm-t{font-size:.7rem;color:var(--dm);white-space:nowrap;direction:ltr}
+    .cm-b{font-size:.89rem;line-height:1.5;word-break:break-word;white-space:pre-wrap;user-select:text;-webkit-user-select:text}
+    .chat-comp{flex-shrink:0;border-top:1px solid var(--bd);padding-top:10px;margin-top:2px;background:var(--sf)}
+    .rbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;margin-bottom:8px;border-radius:10px;background:rgba(255,30,45,.1);border:1px solid rgba(255,30,45,.35);border-right:3px solid var(--red)}
+    .rbar-info{min-width:0;display:flex;flex-direction:column;gap:1px}.rbar-s{font-size:.74rem;font-weight:700;color:#ff8b94;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rbar-t{font-size:.74rem;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .rbar-x{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.08);color:var(--tx);font-size:1.05rem;line-height:1;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
+    .mban{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;margin-bottom:8px;border-radius:10px;background:rgba(255,30,45,.14);border:1px solid rgba(255,30,45,.45);font-size:.77rem;font-weight:700;color:#ff8b94}
+    .mtime{color:#fde047;font-weight:800;white-space:nowrap;direction:ltr}
+    .cin-row{display:flex;align-items:center;gap:8px}
+    .cin{flex:1;min-width:0;min-height:44px;border-radius:12px;background:var(--sf2);border:1px solid var(--bd);padding:10px 13px;font-size:.9rem;outline:none}.cin:focus{border-color:var(--red)}.cin:disabled{opacity:.55;cursor:not-allowed}
+    .csend{min-height:44px;min-width:78px;padding:0 16px;border-radius:12px;background:var(--rd);color:#fff;font-size:.88rem;font-weight:700;white-space:nowrap;flex-shrink:0}
+    .cmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;min-height:18px;font-size:.73rem;color:var(--dm)}.cmeta .is-err{color:#ff6b75}
+    .mnav{position:fixed;bottom:0;left:0;right:0;z-index:35;background:#0e0e12;border-top:1px solid var(--bd);padding:6px 12px max(8px,env(safe-area-inset-bottom))}
+    .mnav-in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+    .nbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:46px;border-radius:11px;color:var(--dm);font-size:.74rem;font-weight:700}.nbtn svg{width:19px;height:19px}.nbtn.active{color:#ff3040;background:var(--rs)}
+    .mbg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.84);display:flex;align-items:center;justify-content:center;padding:16px}
+    .mcard{width:100%;max-width:420px;background:var(--sf);border:1px solid var(--bdr);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px}
+    .mh{display:flex;align-items:center;justify-content:space-between;gap:10px}.mh h3{margin:0;font-size:1.05rem;font-weight:800}.mx{width:34px;height:34px;border-radius:10px;background:var(--sf2);border:1px solid var(--bd);color:var(--mu);font-size:1.2rem}
+    .mact{display:flex;gap:10px}.mact .btn-p{flex:1;min-height:44px}.mact .btn-s{width:auto;min-width:92px}
+    .off{position:fixed;inset:0;z-index:80;background:rgba(11,11,13,.96);display:flex;align-items:center;justify-content:center;padding:20px}
+    .toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:75;background:#1b1b22;border:1px solid var(--bdr);color:var(--tx);padding:10px 18px;border-radius:12px;font-size:.84rem;font-weight:700;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
+    .mhide{display:none!important}
+    @media(max-width:959px){.main.chat-mode{padding:10px 10px max(78px,calc(66px + env(safe-area-inset-bottom)))}.main.chat-mode .strip{display:none}}
+    @media(min-width:960px){.main,.main.chat-mode{padding:22px 24px 40px}.grid{grid-template-columns:420px 1fr;gap:22px}.ptabs{display:flex}.mnav{display:none}.col.mhide{display:flex!important}.chat-card{height:min(74vh,720px);min-height:540px;max-height:none}.blist{max-height:480px}.toast{bottom:24px}}
+  </style>
+</head>
+<body>
+  <svg class="hidden" aria-hidden="true"><defs><symbol id="scarecrow" viewBox="0 0 120 120"><rect width="120" height="120" rx="60" fill="#0b0b0d"/><path d="M18 52c16-6 31-8 42-8s26 2 42 8c-9 5-24 7-42 7s-33-2-42-7z" fill="#1c1c21" stroke="#ff1e2d" stroke-width="2"/><path d="M38 45c2-15 8-28 24-31 12 4 14 14 22 20-8-1-12-3-16-2 4 4 7 9 9 13H38z" fill="#232329" stroke="#ff1e2d" stroke-width="2" stroke-linejoin="round"/><path d="M34 55c-2 16 1 32 10 42l16 8 16-8c9-10 12-26 10-42-10 3-20 4-26 4s-16-1-26-4z" fill="#141418" stroke="#e50914" stroke-width="2"/><ellipse cx="48" cy="70" rx="8" ry="4" fill="#ff1e2d"/><ellipse cx="72" cy="70" rx="8" ry="4" fill="#ff1e2d"/><path d="M56 79l4-5 4 5z" fill="#0b0b0d"/><path d="M44 88q16 6 32 0" fill="none" stroke="#ff2636" stroke-width="2.2" stroke-linecap="round"/><path d="M49 85v7M55 86v7M60 87v7M65 86v7M71 85v7" stroke="#f5f5f7" stroke-width="1.4"/><path d="M36 96l24 12 24-12-4 14H40z" fill="#1d1d24" stroke="#ff1e2d" stroke-width="1.5"/></symbol></defs></svg>
+
+  <div id="offlineBar" class="off hidden" role="alert"><div class="mcard" style="text-align:center;max-width:350px"><b style="font-size:1.15rem;color:#ff4653">لا يوجد اتصال بالإنترنت</b><p class="mut" style="margin:0;font-size:.86rem">يرجى تشغيل الإنترنت لإعادة استخدام تطبيق SNIPEX وحفظ نقاطك.</p><button id="retryBtn" class="btn-p" type="button">إعادة المحاولة</button></div></div>
+
+  <section id="loginBox" class="login-shell"><div class="login-card">
+    <div class="brand-c"><div class="emblem-wrap"><svg class="logo-lg" width="128" height="128" viewBox="0 0 120 120" role="img" aria-label="شعار SNIPEX - الفزاعة"><use href="#scarecrow"/></svg></div><h1 class="wm wm-lg">SNIPEX</h1><p class="tagline">ببساطة شاهد إعلانات واحصل على نقاط، وأكثر ثلاثة أشخاص يجمعون نقاطاً لهم جوائز داخل لعبة Blood Strike</p></div>
+    <form id="loginForm" class="stack" novalidate>
+      <div class="field"><label class="lbl" for="name">اسم الحساب</label><input id="name" class="inp" type="text" autocomplete="nickname" placeholder="اكتب اسم حسابك داخل اللعبة" /></div>
+      <div class="field"><label class="lbl" for="accountId">ID اللعبة</label><input id="accountId" class="inp tab" type="text" inputmode="numeric" placeholder="مثال: 123456789" /></div>
+      <div class="field"><label class="lbl" for="email">البريد الإلكتروني</label><input id="email" class="inp" type="email" autocomplete="email" dir="ltr" placeholder="name@example.com" style="text-align:right" /></div>
+      <button id="loginBtn" class="btn-p" type="submit">دخول وحفظ</button>
+    </form>
+    <div id="loginMsgBox" class="notice hidden" role="alert"><span id="loginMsg"></span><small id="loginMsgDetail"></small></div>
+    <p class="foot">إذا كان لديك حساب سابق، أدخل نفس بياناتك لتدخل مباشرة بنفس نقاطك.</p>
+  </div></section>
+
+  <div id="appBox" class="app hidden">
+    <header class="top"><div class="top-in">
+      <div class="row"><svg class="logo-sm" width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><use href="#scarecrow"/></svg><span class="wm wm-sm">SNIPEX</span></div>
+      <div class="row"><button id="openSupportBtn" class="btn-g btn-gr" type="button">الدعم الفني</button><button id="logoutBtn" class="btn-g" type="button">خروج</button></div>
+    </div></header>
+
+    <main id="appMain" class="main">
+      <div class="strip"><p>ببساطة شاهد إعلانات واحصل على نقاط، وأكثر ثلاثة أشخاص يجمعون نقاطاً لهم جوائز داخل لعبة Blood Strike</p><span id="modeText">جاري الاتصال...</span></div>
+      <div class="grid">
+        <div id="homePanel" class="col">
+          <section class="card card-r">
+            <div class="p-head">
+              <div class="p-info"><h2 id="userLabel" class="p-name"></h2><div class="p-idrow"><span id="idLabel" class="p-id tab"></span><button id="openEditIdBtn" class="btn-edit" type="button">تعديل الـ ID</button></div><div id="emailLabel" class="p-mail"></div></div>
+              <div class="s-meta"><div class="s-lbl">نهاية الجولة</div><div id="timerLabel" class="s-val tab">--</div></div>
+            </div>
+            <div class="stats">
+              <div class="stat"><div class="stat-l">إعلانات اليوم</div><div id="adsLabel" class="stat-v tab">0 / 15</div><div class="bar"><div id="adsProgress" class="bar-f"></div></div></div>
+              <div class="stat"><div class="stat-l">النقاط</div><div id="pointsLabel" class="stat-v stat-r tab">0</div></div>
+            </div>
+            <div class="ad-acts">
+              <a id="adBtn" href="https://directyp.org/4/019f04833fa03b2eb5b27f715c597bbe" target="_blank" rel="noopener noreferrer" class="btn-p">شاهد إعلاناً واحصل على نقاط</a>
+              <button id="copyAdBtn" class="btn-s" type="button">نسخ رابط الإعلان</button>
+              <p id="adMsg" class="msg ok" role="status" aria-live="polite"></p>
+              <p class="ad-rule">يجب البقاء داخل صفحة الإعلان 7 ثوانٍ على الأقل قبل العودة لاحتساب النقاط.</p>
+            </div>
+          </section>
+          <div class="prize"><div><b>جوائز Blood Strike</b><small>الأكثر جمعاً للنقاط عند نهاية الجولة هم الفائزون.</small></div><div class="ranks tab"><span class="r1">1</span><span class="r2">2</span><span class="r3">3</span></div></div>
+        </div>
+
+        <div id="sidePanel" class="col mhide">
+          <div class="ptabs" role="tablist"><button id="deskTabBoard" class="ptab active" type="button" role="tab">المتصدرون</button><button id="deskTabChat" class="ptab" type="button" role="tab">الشات المباشر</button></div>
+          <section id="boardCard" class="card"><div class="sh"><h3>المتصدرون</h3><span id="playersCount" class="sh-meta tab">0 لاعب</span></div><div id="board" class="blist"></div></section>
+          <section id="chatCard" class="card chat-card hidden">
+            <div class="sh"><div class="chat-hinfo"><h3>الشات الجماعي المباشر</h3><span class="chat-hint">اضغط مطولاً على أي رسالة للرد عليها</span></div><span id="chatState" class="sh-meta">تحديث فوري</span></div>
+            <div id="chatMessages" class="chat-list" aria-live="polite"><div class="empty">لا توجد رسائل بعد، ابدأ المحادثة!</div></div>
+            <form id="chatForm" class="chat-comp" novalidate>
+              <div id="muteBanner" class="mban hidden" role="alert"><span>أنت مكتوم من الشات مؤقتاً</span><span id="muteCountdown" class="mtime tab"></span></div>
+              <div id="replyPreviewBar" class="rbar hidden"><div class="rbar-info"><span id="replyPreviewSender" class="rbar-s"></span><span id="replyPreviewText" class="rbar-t"></span></div><button id="cancelReplyBtn" class="rbar-x" type="button" aria-label="إلغاء الرد">&times;</button></div>
+              <div class="cin-row"><input id="chatInput" class="cin" type="text" maxlength="300" autocomplete="off" placeholder="اكتب رسالتك للاعبين..." /><button id="chatSendBtn" class="csend" type="submit">إرسال</button></div>
+              <div class="cmeta"><span id="chatMsg"></span><span id="chatCounter" class="tab">0 / 300</span></div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <nav class="mnav" aria-label="التنقل الرئيسي"><div class="mnav-in">
+      <button id="mobTabHome" class="nbtn active" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg><span>الرئيسية</span></button>
+      <button id="mobTabBoard" class="nbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg><span>المتصدرون</span></button>
+      <button id="mobTabChat" class="nbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>الشات</span></button>
+    </div></nav>
+  </div>
+
+  <div id="editIdModal" class="mbg hidden" role="dialog" aria-modal="true"><div class="mcard">
+    <div class="mh"><h3>تعديل الـ ID</h3><button id="closeEditIdBtn" class="mx" type="button">&times;</button></div>
+    <div class="field"><label class="lbl">الـ ID الحالي</label><div id="currentIdPreview" class="inp tab" style="color:var(--mu);display:flex;align-items:center"></div></div>
+    <div class="field"><label class="lbl" for="newAccountId">الـ ID الجديد داخل اللعبة</label><input id="newAccountId" class="inp tab" type="text" inputmode="numeric" placeholder="أدخل الـ ID الجديد الصحيح" /></div>
+    <p id="editIdMsg" class="msg mut" role="status"></p>
+    <div class="mact"><button id="saveEditIdBtn" class="btn-p" type="button">حفظ التعديل</button><button id="cancelEditIdBtn" class="btn-s" type="button">إلغاء</button></div>
+  </div></div>
+
+  <div id="supportModal" class="mbg hidden" role="dialog" aria-modal="true"><div class="mcard">
+    <div class="mh"><h3>الدعم الفني</h3><button id="closeSupportBtn" class="mx" type="button">&times;</button></div>
+    <div class="field"><label class="lbl" for="supportText">اكتب رسالتك أو مشكلتك بالتفصيل</label><textarea id="supportText" class="ta" placeholder="مثال: لدي استفسار عن النقاط أو الحساب..."></textarea></div>
+    <p id="supportMsg" class="msg mut" role="status"></p>
+    <div class="mact"><button id="sendSupportBtn" class="btn-p" type="button">إرسال</button><button id="cancelSupportBtn" class="btn-s" type="button">إغلاق</button></div>
+  </div></div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script>
+    (function () {
+      "use strict";
+      var KEY = "sahat_sadara_simple_v1", QKEY = KEY + "_pending", TKEY = "sahat_sadara_tg_token_v1";
+      var DEFAULT_BOT = "9144408533:AAFcGY0BUP2G_A2d9DXPHhVqmNmKxcV7qsQ";
+      var ADMIN_ID = "8370332933";
+      var DB = "https://sahat-sadara-default-rtdb.firebaseio.com";
+      var AD_URL = "https://directyp.org/4/019f04833fa03b2eb5b27f715c597bbe";
+      var AD_SEC = 7, LIMIT = 15, SEASON_MS = 20 * 86400000;
+      var CHAT_LIMIT = 40, CHAT_MAX = 300, CHAT_CD = 2000, LONG_PRESS = 450;
+      var DB_INT = 10000, CHAT_INT = 8500, MUTE_INT = 4500;
+      var DUP_MSG = "هذا الحساب مستخدم من قبل، يرجى تسجيل الدخول إلى حسابك القديم حتى لا تفقد نقاطك.";
+
+      function $(id) { return document.getElementById(id); }
+      function esc(s) { return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+      function dayKey() { return new Date().toISOString().slice(0, 10); }
+      function validKey(id) { return Boolean(id) && !/[.#$\[\]/]/.test(id); }
+      function norm(s) { return String(s || "").trim().toLowerCase(); }
+      function fmtTime(ts) { var d = new Date(Number(ts) || Date.now()); return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0"); }
+      function pUrl(id) { return DB + "/players/" + encodeURIComponent(id) + ".json"; }
+
+      var toastT = null;
+      function toast(t) { var e = $("toast"); e.textContent = t; e.classList.remove("hidden"); clearTimeout(toastT); toastT = setTimeout(function () { e.classList.add("hidden"); }, 2600); }
+      function getToken() { try { var s = (localStorage.getItem(TKEY) || "").trim(); if (s) return s; } catch (_) {} return DEFAULT_BOT; }
+      function sendTg(text, markup) {
+        var tk = getToken();
+        if (!navigator.onLine || !tk || !ADMIN_ID) return Promise.resolve(false);
+        var body = { chat_id: ADMIN_ID, text: text };
+        if (markup) body.reply_markup = markup;
+        return fetch("https://api.telegram.org/bot" + encodeURIComponent(tk) + "/sendMessage", {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
+        }).then(function (r) { return r.ok; }).catch(function () { return false; });
+      }
+      function muteKb(id) {
+        id = String(id || "").trim();
+        if (!validKey(id) || ("mute:" + id + ":432000").length > 64) return null;
+        return { inline_keyboard: [
+          [{ text: "كتم 30 دقيقة", callback_data: "mute:" + id + ":1800" }, { text: "كتم 1 ساعة", callback_data: "mute:" + id + ":3600" }],
+          [{ text: "كتم 10 ساعات", callback_data: "mute:" + id + ":36000" }, { text: "كتم 5 أيام", callback_data: "mute:" + id + ":432000" }],
+          [{ text: "فك الكتم", callback_data: "unmute:" + id }]
+        ]};
+      }
+
+      var applying = false, syncing = false, dbTimer = null, endsChecked = 0, lastRSig = "", lastBSig = "";
+      function load() {
+        try {
+          var d = JSON.parse(localStorage.getItem(KEY) || "null");
+          if (d && typeof d === "object") {
+            if (!d.players || typeof d.players !== "object") d.players = {};
+            if (typeof d.endsAt !== "number") d.endsAt = Date.now() + SEASON_MS;
+            return d;
+          }
+        } catch (_) {}
+        return { endsAt: Date.now() + SEASON_MS, currentId: null, players: {} };
+      }
+      function readQ() { try { var q = JSON.parse(localStorage.getItem(QKEY) || "[]"); return Array.isArray(q) ? q : []; } catch (_) { return []; } }
+      function writeQ(q) { try { localStorage.setItem(QKEY, JSON.stringify(q)); } catch (_) {} }
+      function saveLocal(d) { localStorage.setItem(KEY, JSON.stringify(d)); }
+      function save(d) {
+        var prev = load(); saveLocal(d);
+        if (applying) return;
+        var q = readQ(), now = Date.now();
+        Object.keys(d.players).forEach(function (id) {
+          var c = d.players[id], o = prev.players[id] || null;
+          var pd = (Number(c.points) || 0) - (o ? Number(o.points) || 0 : 0);
+          var ad = o && o.day === c.day ? (Number(c.ads) || 0) - (Number(o.ads) || 0) : (Number(c.ads) || 0);
+          if (!o || o.name !== c.name || o.email !== c.email || o.day !== c.day || pd || ad) {
+            q.push({ id: id, pointsDelta: pd, adsDelta: ad, player: { id: id, name: c.name, email: c.email, day: c.day }, ts: now });
+          }
+        });
+        writeQ(q);
+        if (navigator.onLine) flushQ().catch(function () {});
+      }
+      function reqT(url, opts, ms) {
+        var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+        var o = Object.assign({ cache: "no-store" }, opts || {});
+        var t = null;
+        if (ctrl) { o.signal = ctrl.signal; t = setTimeout(function () { try { ctrl.abort(); } catch (_) {} }, ms || 8000); }
+        return fetch(url, o).finally(function () { if (t) clearTimeout(t); });
+      }
+      function req(url, opts) { return reqT(url, opts, 8000).then(function (r) { if (!r.ok && r.status !== 412) throw new Error("DB " + r.status); return r; }); }
+      async function applyChange(ch) {
+        var u = pUrl(ch.id);
+        for (var i = 0; i < 8; i++) {
+          var r = await req(u, { headers: { "X-Firebase-ETag": "true" } });
+          var et = r.headers.get("ETag"); if (!et) throw new Error("ETag");
+          var p = (await r.json()) || { id: ch.id, points: 0, ads: 0, day: ch.player.day };
+          p.id = ch.id; p.name = ch.player.name; p.email = ch.player.email;
+          p.points = Math.max(0, (Number(p.points) || 0) + (Number(ch.pointsDelta) || 0));
+          if (p.day !== ch.player.day) { p.day = ch.player.day; p.ads = 0; }
+          p.ads = Math.max(0, (Number(p.ads) || 0) + (Number(ch.adsDelta) || 0));
+          var w = await req(u, { method: "PUT", headers: { "Content-Type": "application/json", "If-Match": et }, body: JSON.stringify(p) });
+          if (w.status !== 412) return;
+        }
+        throw new Error("conflict");
+      }
+      async function flushQ() { var q = readQ(); while (q.length) { await applyChange(q[0]); q = readQ(); q.shift(); writeQ(q); } }
+      async function fetchPlayers() { var d = await (await req(DB + "/players.json")).json(); return d && typeof d === "object" ? d : {}; }
+      async function syncDb(force) {
+        if (syncing || !navigator.onLine || (!force && document.hidden)) return;
+        syncing = true;
+        try {
+          if (force || !endsChecked || Date.now() - endsChecked > 300000) {
+            endsChecked = Date.now();
+            var er = await reqT(DB + "/endsAt.json", { cache: "no-store" }, 5000);
+            if (er.ok) {
+              var ev = await er.json();
+              if (typeof ev === "number" && ev > 0) {
+                var ld = load();
+                if (ld.endsAt !== ev) { ld.endsAt = ev; applying = true; try { saveLocal(ld); } finally { applying = false; } }
+              }
+            }
+          }
+          await flushQ();
+          var rp = await fetchPlayers(), d = load(); d.players = rp;
+          applying = true; try { saveLocal(d); } finally { applying = false; }
+          if ($("modeText").textContent !== "متصل") $("modeText").textContent = "متصل";
+          render(false);
+        } catch (_) {
+          if ($("modeText").textContent !== "مزامنة بطيئة") $("modeText").textContent = "مزامنة بطيئة";
+        } finally { syncing = false; }
+      }
+      function startDbLoop() { if (!dbTimer) dbTimer = setInterval(function () { if (load().currentId && navigator.onLine && !document.hidden) syncDb(false); }, DB_INT); }
+      function stopDbLoop() { clearInterval(dbTimer); dbTimer = null; }
+      function pickPts() { var r = Math.random() * 100; return r < 50 ? 1 : r < 80 ? 4 : r < 95 ? 5 : 10; }
+      function checkOnline() { var on = navigator.onLine; $("offlineBar").classList.toggle("hidden", on); if (!on) $("modeText").textContent = "غير متصل"; }
+
+      function render(force) {
+        var d = load(), me = d.currentId ? d.players[d.currentId] : null;
+        if (!me) { $("loginBox").classList.remove("hidden"); $("appBox").classList.add("hidden"); lastRSig = ""; lastBSig = ""; return; }
+        $("loginBox").classList.add("hidden"); $("appBox").classList.remove("hidden");
+        var today = dayKey();
+        if (me.day !== today) { me.day = today; me.ads = 0; applying = true; try { saveLocal(d); } finally { applying = false; } }
+        var left = Math.max(0, d.endsAt - Date.now()), ds = Math.floor(left / 86400000), hs = Math.floor((left % 86400000) / 3600000);
+        var ads = Number(me.ads) || 0, pts = Number(me.points) || 0, sig = [me.id, me.name, me.email || "", ads, pts, ds, hs].join("|");
+        if (force || sig !== lastRSig) {
+          lastRSig = sig;
+          $("userLabel").textContent = me.name || ""; $("idLabel").textContent = "ID: " + me.id;
+          $("emailLabel").textContent = me.email || ""; $("timerLabel").textContent = ds + " يوم " + hs + " ساعة";
+          $("adsLabel").textContent = ads + " / " + LIMIT; $("adsProgress").style.width = Math.min(100, (ads / LIMIT) * 100) + "%";
+          $("pointsLabel").textContent = String(pts);
+        }
+        var ps = Object.values(d.players).sort(function (a, b) { return (Number(b.points) || 0) - (Number(a.points) || 0); });
+        var bs = me.id + "#" + ps.length + "#" + ps.map(function (p) { return p.id + ":" + (Number(p.points) || 0) + ":" + (p.name || ""); }).join(",");
+        if (force || bs !== lastBSig) {
+          lastBSig = bs; $("playersCount").textContent = ps.length + " لاعب";
+          $("board").innerHTML = ps.length ? ps.map(function (p, i) {
+            var rk = i + 1, rc = rk <= 3 ? " t" + rk : "";
+            return '<div class="brow' + (String(p.id) === String(me.id) ? ' me' : '') + '"><span class="brank' + rc + ' tab">' + rk + '</span><div class="binfo"><div class="bname">' + esc(p.name || "لاعب") + '</div><div class="bid tab">ID: ' + esc(p.id) + '</div></div><div class="bpts tab">' + (Number(p.points) || 0) + ' <small style="color:var(--dm);font-weight:600">نقطة</small></div></div>';
+          }).join("") : '<div class="empty">لا يوجد لاعبون بعد</div>';
+        }
+      }
+
+      function setLogErr(msg, det) { var b = $("loginMsgBox"); if (!msg) { b.classList.add("hidden"); return; } $("loginMsg").textContent = msg; $("loginMsgDetail").textContent = det || ""; b.classList.remove("hidden"); }
+      var loginBusy = false;
+      $("loginForm").addEventListener("submit", async function (e) {
+        e.preventDefault(); if (loginBusy) return; setLogErr("", "");
+        var name = $("name").value.trim(), id = $("accountId").value.trim(), email = $("email").value.trim();
+        if (!name || !id || !email) return setLogErr("يرجى تعبئة جميع الحقول (الاسم، ID اللعبة، البريد الإلكتروني).");
+        if (!validKey(id)) return setLogErr("الـ ID يحتوي على رموز غير مسموحة.");
+        if (!navigator.onLine) return setLogErr("لا يوجد اتصال بالإنترنت، يرجى الاتصال أولاً.");
+        loginBusy = true; var btn = $("loginBtn"); btn.disabled = true; btn.textContent = "جاري التحقق...";
+        try {
+          await flushQ().catch(function () {});
+          var rp = await fetchPlayers(), ex = rp[id] || null, nN = norm(name), eN = norm(email);
+          if (ex) {
+            if (norm(ex.name) === nN && norm(ex.email) === eN) {
+              var d1 = load(); d1.players = rp; d1.currentId = id; applying = true; try { saveLocal(d1); } finally { applying = false; }
+              render(true); startDbLoop(); startChat();
+              sendTg("دخول لاعب: " + ex.name + "\nID: " + id + "\nالبريد: " + ex.email + "\nالنقاط: " + (Number(ex.points) || 0));
+              toast("مرحباً بعودتك يا " + ex.name); return;
+            }
+            return setLogErr(DUP_MSG, "بيانات هذا الـ ID لا تطابق الاسم أو البريد المدخل.");
+          }
+          if (Object.values(rp).find(function (p) { return p && (norm(p.email) === eN || norm(p.name) === nN); })) return setLogErr(DUP_MSG, "الاسم أو البريد الإلكتروني مسجل لحساب آخر.");
+          var np = { id: id, name: name, email: email, points: 0, ads: 0, day: dayKey() };
+          var pr = await req(pUrl(id), { method: "PUT", headers: { "Content-Type": "application/json", "If-Match": "null_etag" }, body: JSON.stringify(np) });
+          if (pr.status === 412) return setLogErr(DUP_MSG);
+          var d2 = load(); d2.players = rp; d2.players[id] = np; d2.currentId = id; applying = true; try { saveLocal(d2); } finally { applying = false; }
+          render(true); startDbLoop(); startChat();
+          sendTg("تسجيل لاعب جديد: " + name + "\nID: " + id + "\nالبريد: " + email);
+          toast("تم إنشاء حسابك بنجاح!");
+        } catch (_) { setLogErr("تعذر الاتصال بقاعدة البيانات، حاول مجدداً."); }
+        finally { loginBusy = false; btn.disabled = false; btn.textContent = "دخول وحفظ"; }
+      });
+
+      $("logoutBtn").addEventListener("click", function () {
+        resetAd(); stopChat(); stopDbLoop();
+        var d = load(); d.currentId = null; applying = true; try { saveLocal(d); } finally { applying = false; }
+        muteUntil = 0; clearReply(); updateMuteUI(); $("adMsg").textContent = ""; lastRSig = ""; lastBSig = ""; lastCSig = "";
+        render(true); setLogErr("", "");
+      });
+
+      var adBtn = $("adBtn"), AD_TXT = adBtn.textContent.trim();
+      var adPend = false, adLeft = false, adLeftAt = 0, adPid = null, adT = null, adLast = "";
+      function setAdMsg(t, err) { var e = $("adMsg"); e.textContent = t || ""; e.className = "msg " + (err ? "err" : "ok"); }
+      function updAd() {
+        if (!adPend || !adLeft) return;
+        var rem = Math.max(0, Math.ceil((AD_SEC * 1000 - (Date.now() - adLeftAt)) / 1000));
+        var lb = rem > 0 ? "ابقَ داخل الإعلان " + rem + "ث..." : "يمكنك العودة الآن!";
+        if (lb !== adLast) { adLast = lb; adBtn.textContent = lb; }
+      }
+      function resetAd() { adPend = false; adLeft = false; adLeftAt = 0; adPid = null; adLast = ""; clearInterval(adT); adT = null; adBtn.classList.remove("pend"); adBtn.textContent = AD_TXT; }
+      adBtn.addEventListener("click", function (e) {
+        var d = load(), me = d.currentId ? d.players[d.currentId] : null; if (!me) { e.preventDefault(); return; }
+        if (me.day !== dayKey()) { me.day = dayKey(); me.ads = 0; }
+        if ((Number(me.ads) || 0) >= LIMIT) { e.preventDefault(); setAdMsg("وصلت للحد اليومي (" + LIMIT + " إعلان)، عد غداً.", false); return; }
+        adPend = true; adLeft = false; adLeftAt = 0; adPid = me.id; adBtn.classList.add("pend");
+        setAdMsg("انتظر داخل صفحة الإعلان 7 ثوانٍ على الأقل ثم عد.", false); clearInterval(adT); adT = setInterval(updAd, 1000);
+      });
+      $("copyAdBtn").addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(AD_URL).then(function () { toast("تم نسخ رابط الإعلان"); }).catch(fallbackCopy);
+        else fallbackCopy();
+      });
+      function fallbackCopy() {
+        var t = document.createElement("textarea"); t.value = AD_URL; t.style.position = "fixed"; t.style.opacity = "0";
+        document.body.appendChild(t); t.select(); try { document.execCommand("copy"); toast("تم نسخ رابط الإعلان"); } catch (_) { toast("تعذر النسخ التلقائي"); }
+        document.body.removeChild(t);
+      }
+
+      var editBusy = false;
+      function openEdit() { var d = load(), me = d.currentId ? d.players[d.currentId] : null; if (!me) return; $("currentIdPreview").textContent = me.id; $("newAccountId").value = ""; $("editIdMsg").textContent = ""; $("editIdMsg").className = "msg mut"; $("editIdModal").classList.remove("hidden"); }
+      function closeEdit() { $("editIdModal").classList.add("hidden"); }
+      $("openEditIdBtn").onclick = openEdit; $("closeEditIdBtn").onclick = closeEdit; $("cancelEditIdBtn").onclick = closeEdit;
+      $("saveEditIdBtn").addEventListener("click", async function () {
+        if (editBusy) return;
+        var d = load(), oldId = d.currentId, me = oldId ? d.players[oldId] : null; if (!me) return;
+        var newId = $("newAccountId").value.trim(), em = $("editIdMsg");
+        function sMsg(t, c) { em.textContent = t; em.className = "msg " + (c || "mut"); }
+        if (!newId) return sMsg("يرجى إدخال الـ ID الجديد.", "err");
+        if (newId === oldId) return sMsg("الـ ID الجديد مطابق للحالي.", "err");
+        if (!validKey(newId)) return sMsg("الـ ID يحتوي على رموز غير مسموحة.", "err");
+        if (!navigator.onLine) return sMsg("يجب الاتصال بالإنترنت لتعديل الـ ID.", "err");
+        editBusy = true; var sb = $("saveEditIdBtn"); sb.disabled = true; sb.textContent = "جاري الحفظ...";
+        try {
+          await flushQ(); var rp = await fetchPlayers();
+          if (rp[newId]) return sMsg("هذا الـ ID مستخدم بالفعل من قبل لاعب آخر.", "err");
+          var src = rp[oldId] || me;
+          var up = { id: newId, name: src.name || me.name, email: src.email || me.email, points: Number(src.points) || 0, ads: Number(src.ads) || 0, day: src.day || dayKey() };
+          var pr = await req(pUrl(newId), { method: "PUT", headers: { "Content-Type": "application/json", "If-Match": "null_etag" }, body: JSON.stringify(up) });
+          if (pr.status === 412) return sMsg("هذا الـ ID تم أخذه للتو.", "err");
+          await req(pUrl(oldId), { method: "DELETE" });
+          try {
+            var mr = await reqT(DB + "/mutes/" + encodeURIComponent(oldId) + ".json?_=" + Date.now(), { cache: "no-store" }, 5000);
+            if (mr.ok) {
+              var om = await mr.json();
+              if (om && Number(om.until || om.mutedUntil || om.expiresAt || 0) > Date.now()) {
+                om.playerId = newId;
+                await req(DB + "/mutes/" + encodeURIComponent(newId) + ".json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(om) });
+                await req(DB + "/mutes/" + encodeURIComponent(oldId) + ".json", { method: "DELETE" });
+              }
+            }
+          } catch (_) {}
+          var lt = load(); lt.players = rp; delete lt.players[oldId]; lt.players[newId] = up; lt.currentId = newId;
+          applying = true; try { saveLocal(lt); } finally { applying = false; }
+          render(true); startMuteSync(); sMsg("تم تحديث الـ ID بنجاح!", "ok"); toast("تم تغيير الـ ID إلى " + newId);
+          sendTg("تعديل ID: " + up.name + "\nالقديم: " + oldId + "\nالجديد: " + newId + "\nالنقاط: " + up.points);
+          setTimeout(closeEdit, 700);
+        } catch (_) { sMsg("تعذر التحديث حالياً، حاول مجدداً.", "err"); }
+        finally { editBusy = false; sb.disabled = false; sb.textContent = "حفظ التعديل"; }
+      });
+
+      function openSup() { $("supportText").value = ""; $("supportMsg").textContent = ""; $("supportModal").classList.remove("hidden"); }
+      function closeSup() { $("supportModal").classList.add("hidden"); }
+      $("openSupportBtn").onclick = openSup; $("closeSupportBtn").onclick = closeSup; $("cancelSupportBtn").onclick = closeSup;
+      $("sendSupportBtn").addEventListener("click", async function () {
+        var d = load(), me = d.currentId ? d.players[d.currentId] : null, txt = $("supportText").value.trim(), sm = $("supportMsg");
+        if (!txt) { sm.textContent = "يرجى كتابة رسالتك."; sm.className = "msg err"; return; }
+        var sb = $("sendSupportBtn"); sb.disabled = true; sb.textContent = "جاري الإرسال...";
+        var ok = await sendTg("رسالة دعم فني:\nاللاعب: " + (me ? me.name : "-") + "\nID: " + (me ? me.id : "-") + "\nالبريد: " + (me ? me.email : "-") + "\n\n" + txt);
+        sb.disabled = false; sb.textContent = "إرسال";
+        if (ok) { sm.textContent = "تم إرسال رسالتك للدعم الفني!"; sm.className = "msg ok"; setTimeout(closeSup, 900); }
+        else { sm.textContent = "تعذر الإرسال حالياً."; sm.className = "msg err"; }
+      });
+
+      function setMobTab(t) {
+        $("mobTabHome").classList.toggle("active", t === "home"); $("mobTabBoard").classList.toggle("active", t === "board"); $("mobTabChat").classList.toggle("active", t === "chat");
+        $("homePanel").classList.toggle("mhide", t !== "home"); $("sidePanel").classList.toggle("mhide", t === "home");
+        $("appMain").classList.toggle("chat-mode", t === "chat");
+        if (t === "board") setSideTab("board");
+        if (t === "chat") setSideTab("chat");
+      }
+      function setSideTab(t) {
+        $("deskTabBoard").classList.toggle("active", t === "board"); $("deskTabChat").classList.toggle("active", t === "chat");
+        $("boardCard").classList.toggle("hidden", t !== "board"); $("chatCard").classList.toggle("hidden", t !== "chat");
+        if (t === "chat") { fetchMute(); scrollChat(true); }
+      }
+      $("mobTabHome").onclick = function () { setMobTab("home"); };
+      $("mobTabBoard").onclick = function () { setMobTab("board"); };
+      $("mobTabChat").onclick = function () { setMobTab("chat"); };
+      $("deskTabBoard").onclick = function () { setSideTab("board"); };
+      $("deskTabChat").onclick = function () { setSideTab("chat"); };
+
+      var cMap = {}, cCache = [], cES = null, cPT = null, mES = null, mPT = null;
+      var muteUntil = 0, muteT = null, lastMLbl = "", replyTarget = null;
+      var cCD = 0, cCDT = null, lastCSig = "", cLastLbl = "", cSending = false;
+
+      function cStat(t, err) { var e = $("chatMsg"); e.textContent = t || ""; e.className = err ? "is-err" : ""; }
+      function isMuted() { return muteUntil > Date.now(); }
+      function fmtMute(ms) {
+        var s = Math.max(0, Math.ceil(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+        var p = function (n) { return String(n).padStart(2, "0"); };
+        return d > 0 ? d + "d " + p(h) + ":" + p(m) + ":" + p(sec) : h > 0 ? p(h) + ":" + p(m) + ":" + p(sec) : p(m) + ":" + p(sec);
+      }
+      function updateMuteUI() {
+        var b = $("muteBanner"), cd = $("muteCountdown"), inp = $("chatInput"), btn = $("chatSendBtn"), left = muteUntil - Date.now();
+        if (left > 0) {
+          b.classList.remove("hidden"); var lb = fmtMute(left);
+          if (lb !== lastMLbl) { lastMLbl = lb; cd.textContent = lb; }
+          inp.disabled = true; inp.placeholder = "أنت مكتوم حالياً من الكتابة في الشات";
+          btn.disabled = true; btn.textContent = "مكتوم"; clearReply(); return;
+        }
+        clearInterval(muteT); muteT = null; muteUntil = 0; lastMLbl = "";
+        b.classList.add("hidden"); inp.disabled = false; inp.placeholder = "اكتب رسالتك للاعبين...";
+        if (!cSending) updCD();
+      }
+      function applyMute(data) {
+        var raw = 0;
+        if (data && typeof data === "object") raw = Number(data.until || data.mutedUntil || data.expiresAt || 0);
+        else if (typeof data === "number" || typeof data === "string") raw = Number(data) || 0;
+        muteUntil = raw > Date.now() ? raw : 0; updateMuteUI();
+        if (muteUntil > Date.now() && !muteT) muteT = setInterval(updateMuteUI, 1000);
+      }
+      async function fetchMute() {
+        var d = load(), pid = d.currentId ? String(d.currentId).trim() : "";
+        if (!pid || !navigator.onLine || document.hidden) return;
+        try {
+          var r = await reqT(DB + "/mutes/" + encodeURIComponent(pid) + ".json?_=" + Date.now(), { cache: "no-store" }, 5000);
+          if (r.ok && String(load().currentId || "").trim() === pid) applyMute(await r.json());
+        } catch (_) {}
+      }
+      function stopMuteSync() {
+        if (mES) { try { mES.close(); } catch (_) {} mES = null; }
+        clearInterval(mPT); mPT = null; clearInterval(muteT); muteT = null;
+      }
+      function startMuteSync() {
+        stopMuteSync();
+        var d = load(), pid = d.currentId ? String(d.currentId).trim() : "";
+        if (!pid || !navigator.onLine || document.hidden) { if (!pid) { muteUntil = 0; updateMuteUI(); } return; }
+        fetchMute();
+        // فحص دوري مضمون كل 4.5 ثانية حتى لو توقف SSE في متصفحات الجوال
+        mPT = setInterval(fetchMute, MUTE_INT);
+        if (typeof EventSource === "function") {
+          try {
+            var es = new EventSource(DB + "/mutes/" + encodeURIComponent(pid) + ".json"); mES = es;
+            es.addEventListener("put", function (ev) { try { var pl = JSON.parse(ev.data); if (pl && pl.path === "/") applyMute(pl.data); else fetchMute(); } catch (_) {} });
+            es.addEventListener("patch", fetchMute);
+            es.onerror = function () { try { es.close(); } catch (_) {} if (mES === es) mES = null; };
+          } catch (_) {}
+        }
+      }
+      function setReply(m) {
+        if (!m || isMuted()) return;
+        replyTarget = { id: String(m.key || ""), sender: String(m.name || "لاعب"), senderId: String(m.playerId || ""), text: String(m.text || "").slice(0, 140) };
+        $("replyPreviewSender").textContent = "الرد على " + replyTarget.sender;
+        $("replyPreviewText").textContent = replyTarget.text;
+        $("replyPreviewBar").classList.remove("hidden");
+        try { if (navigator.vibrate) navigator.vibrate(18); } catch (_) {}
+        try { if (!$("chatInput").disabled) $("chatInput").focus(); } catch (_) {}
+      }
+      function clearReply() { replyTarget = null; $("replyPreviewBar").classList.add("hidden"); }
+      $("cancelReplyBtn").onclick = clearReply;
+
+      function mentionsMe(text, myN) {
+        if (!myN || myN.length < 2) return false;
+        var nt = norm(text), nd = "@" + myN, i = nt.indexOf(nd);
+        while (i !== -1) {
+          var ch = nt.charAt(i + nd.length);
+          if (!ch || /[\s.,!?،؟:;)(\]\[/"'-]/.test(ch)) return true;
+          i = nt.indexOf(nd, i + 1);
+        }
+        return false;
+      }
+      function scrollChat(force) { var b = $("chatMessages"); if (force || b.scrollHeight - b.scrollTop - b.clientHeight < 120) b.scrollTop = b.scrollHeight; }
+
+      function renderChat(force) {
+        var b = $("chatMessages"), d = load(), myId = d.currentId ? String(d.currentId) : "";
+        var me = myId && d.players ? d.players[myId] : null, myN = me && me.name ? norm(me.name) : "";
+        var list = Object.keys(cMap).map(function (k) {
+          var it = cMap[k]; if (!it || typeof it !== "object" || !it.text) return null;
+          var rp = it.replyTo && typeof it.replyTo === "object" ? { id: String(it.replyTo.id || ""), sender: String(it.replyTo.sender || ""), senderId: String(it.replyTo.senderId || ""), text: String(it.replyTo.text || "") } : null;
+          if (rp && !rp.sender && !rp.text) rp = null;
+          return { key: k, name: String(it.name || "لاعب"), playerId: String(it.playerId || ""), text: String(it.text), ts: Number(it.ts) || 0, replyTo: rp };
+        }).filter(Boolean).sort(function (a, c) { return a.ts - c.ts; });
+        if (list.length > CHAT_LIMIT) list = list.slice(list.length - CHAT_LIMIT);
+
+        var flags = list.map(function (m) {
+          if (!myId || m.playerId === myId) return false;
+          if (m.replyTo) {
+            if (m.replyTo.senderId && m.replyTo.senderId === myId) return true;
+            if (m.replyTo.id && cMap[m.replyTo.id] && String(cMap[m.replyTo.id].playerId || "") === myId) return true;
+            if (myN && m.replyTo.sender && norm(m.replyTo.sender) === myN) return true;
+          }
+          return Boolean(myN && mentionsMe(m.text, myN));
+        });
+        var sig = [myId, myN, list.length].concat(list.map(function (m, i) { return m.key + ":" + m.ts + ":" + m.text.length + ":" + (flags[i] ? 1 : 0) + ":" + (m.replyTo ? m.replyTo.id : ""); })).join("|");
+        if (!force && sig === lastCSig) return;
+        lastCSig = sig; cCache = list;
+        if (!list.length) { b.innerHTML = '<div class="empty">لا توجد رسائل بعد، ابدأ المحادثة!</div>'; return; }
+        var near = b.scrollHeight - b.scrollTop - b.clientHeight < 120;
+        b.innerHTML = list.map(function (m, i) {
+          var mine = myId && m.playerId === myId, tome = flags[i];
+          var cls = "cm" + (mine ? " mine" : "") + (tome ? " tome" : "");
+          var badge = tome ? '<span class="c-badge">تم الرد عليك</span>' : '';
+          var quote = m.replyTo ? '<div class="c-quote"><span class="c-qs">' + esc(m.replyTo.sender || "رسالة") + '</span><span class="c-qt">' + esc(m.replyTo.text || "") + '</span></div>' : '';
+          return '<div class="' + cls + '" data-idx="' + i + '">' + badge + quote + '<div class="cm-h"><span class="cm-s">' + esc(m.name) + '</span><span class="cm-t tab">' + esc(fmtTime(m.ts)) + '</span></div><div class="cm-b">' + esc(m.text) + '</div></div>';
+        }).join("");
+        if (force || near) b.scrollTop = b.scrollHeight;
+      }
+
+      (function () {
+        var box = $("chatMessages"), pt = null, el = null, sx = 0, sy = 0, idx = -1;
+        function clr() { clearTimeout(pt); pt = null; if (el) { el.classList.remove("press"); el = null; } idx = -1; }
+        function find(t) { while (t && t !== box) { if (t.classList && t.classList.contains("cm")) return t; t = t.parentNode; } return null; }
+        function start(t, x, y) {
+          clr(); var m = find(t); if (!m) return;
+          var i = parseInt(m.getAttribute("data-idx"), 10); if (!isFinite(i) || i < 0 || i >= cCache.length) return;
+          el = m; idx = i; sx = x; sy = y; el.classList.add("press");
+          pt = setTimeout(function () { var ch = cCache[idx]; clr(); if (ch) setReply(ch); }, LONG_PRESS);
+        }
+        function move(x, y) { if (pt && (Math.abs(x - sx) > 10 || Math.abs(y - sy) > 10)) clr(); }
+        if (window.PointerEvent) {
+          box.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse" || e.button === 0) start(e.target, e.clientX, e.clientY); });
+          box.addEventListener("pointermove", function (e) { move(e.clientX, e.clientY); });
+          box.addEventListener("pointerup", clr); box.addEventListener("pointercancel", clr); box.addEventListener("pointerleave", clr);
+        } else {
+          box.addEventListener("touchstart", function (e) { if (e.touches && e.touches[0]) start(e.target, e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+          box.addEventListener("touchmove", function (e) { if (e.touches && e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+          box.addEventListener("touchend", clr); box.addEventListener("touchcancel", clr);
+        }
+        box.addEventListener("contextmenu", function (e) { if (find(e.target)) e.preventDefault(); });
+      })();
+
+      function applyCEv(pl, patch) {
+        if (!pl) return; var p = pl.path || "/", d = pl.data;
+        if (p === "/") {
+          if (patch && d && typeof d === "object") Object.keys(d).forEach(function (k) { if (d[k] === null) delete cMap[k]; else cMap[k] = d[k]; });
+          else cMap = d && typeof d === "object" ? d : {};
+        } else {
+          var k = p.replace(/^\/+/, "").split("/")[0];
+          if (k) { if (d === null) delete cMap[k]; else cMap[k] = d; }
+        }
+        var ks = Object.keys(cMap);
+        if (ks.length > CHAT_LIMIT + 10) ks.sort().slice(0, ks.length - CHAT_LIMIT).forEach(function (ok) { delete cMap[ok]; });
+        renderChat(false);
+      }
+      async function fetchChat() {
+        if (!navigator.onLine || document.hidden) return;
+        try {
+          var r = await reqT(DB + '/chat.json?orderBy="$key"&limitToLast=' + CHAT_LIMIT, { cache: "no-store" }, 7000);
+          if (r.ok) { var d = await r.json(); cMap = d && typeof d === "object" ? d : {}; renderChat(false); }
+        } catch (_) {}
+      }
+      function startCPoll() { if (cPT) return; $("chatState").textContent = "تحديث مباشر"; fetchChat(); cPT = setInterval(fetchChat, CHAT_INT); }
+      function stopChat() { if (cES) { try { cES.close(); } catch (_) {} cES = null; } clearInterval(cPT); cPT = null; stopMuteSync(); }
+      function startChat() {
+        stopChat(); if (!load().currentId || !navigator.onLine || document.hidden) return;
+        startMuteSync();
+        if (typeof EventSource === "function") {
+          try {
+            var es = new EventSource(DB + '/chat.json?orderBy="$key"&limitToLast=' + CHAT_LIMIT); cES = es;
+            es.addEventListener("put", function (ev) { try { applyCEv(JSON.parse(ev.data), false); $("chatState").textContent = "مباشر الآن"; } catch (_) {} });
+            es.addEventListener("patch", function (ev) { try { applyCEv(JSON.parse(ev.data), true); $("chatState").textContent = "مباشر الآن"; } catch (_) {} });
+            es.onerror = function () { try { es.close(); } catch (_) {} if (cES === es) cES = null; startCPoll(); };
+          } catch (_) { startCPoll(); }
+        } else startCPoll();
+      }
+      function updCD() {
+        if (isMuted()) return;
+        var lm = cCD - Date.now(), btn = $("chatSendBtn");
+        if (lm > 0) {
+          var lb = "انتظر " + Math.ceil(lm / 1000) + "ث"; btn.disabled = true;
+          if (lb !== cLastLbl) { cLastLbl = lb; btn.textContent = lb; } return;
+        }
+        clearInterval(cCDT); cCDT = null; cLastLbl = "";
+        if (!cSending) { btn.disabled = false; btn.textContent = "إرسال"; }
+      }
+      $("chatInput").addEventListener("input", function () { $("chatCounter").textContent = $("chatInput").value.length + " / " + CHAT_MAX; if ($("chatInput").value.length) cStat("", false); });
+      $("chatForm").addEventListener("submit", async function (e) {
+        e.preventDefault(); if (cSending) return;
+        var d = load(), me = d.currentId ? d.players[d.currentId] : null; if (!me) return;
+        if (isMuted()) return cStat("أنت مكتوم حالياً ولا يمكنك الإرسال.", true);
+        var txt = $("chatInput").value.trim(); if (!txt) return cStat("لا يمكن إرسال رسالة فارغة.", true);
+        if (txt.length > CHAT_MAX) txt = txt.slice(0, CHAT_MAX);
+        if (Date.now() < cCD) return cStat("يرجى الانتظار ثانيتين بين كل رسالة.", true);
+        if (!navigator.onLine) return cStat("لا يوجد اتصال بالإنترنت.", true);
+
+        var rep = replyTarget ? { id: replyTarget.id, sender: replyTarget.sender, text: replyTarget.text } : null;
+        if (rep && replyTarget.senderId) rep.senderId = replyTarget.senderId;
+        var obj = { name: String(me.name || "لاعب"), playerId: String(me.id), text: txt, ts: Date.now() };
+        if (rep) obj.replyTo = rep;
+
+        cSending = true; var btn = $("chatSendBtn"); btn.disabled = true; btn.textContent = "..."; cStat("", false);
+        try {
+          // إعادة فحص حالة الكتم مباشرة من Firebase (بدون كاش) قبل إرسال الرسالة
+          var pid = String(me.id).trim();
+          var mr = await reqT(DB + "/mutes/" + encodeURIComponent(pid) + ".json?_=" + Date.now(), { cache: "no-store" }, 4500);
+          if (mr.ok) {
+            applyMute(await mr.json());
+            if (isMuted()) { cStat("تم كتمك من الشات ولا يمكنك الإرسال.", true); return; }
+          } else if (isMuted()) {
+            cStat("أنت مكتوم حالياً ولا يمكنك الإرسال.", true); return;
+          }
+
+          var r = await req(DB + "/chat.json", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(obj) });
+          var c = await r.json(); if (c && c.name) { cMap[c.name] = obj; renderChat(true); }
+          $("chatInput").value = ""; $("chatCounter").textContent = "0 / " + CHAT_MAX; clearReply();
+          cCD = Date.now() + CHAT_CD; updCD(); clearInterval(cCDT); cCDT = setInterval(updCD, 500);
+          var lines = ["💬 رسالة جديدة في شات SNIPEX:", "اللاعب: " + obj.name, "ID: " + obj.playerId, "البريد: " + (me.email || "-")];
+          if (rep) lines.push("رد على: " + rep.sender);
+          lines.push("الرسالة:\n" + obj.text);
+          sendTg(lines.join("\n"), muteKb(obj.playerId));
+        } catch (_) {
+          cStat("تعذر الإرسال، حاول مجدداً.", true);
+          if (!isMuted()) { btn.disabled = false; btn.textContent = "إرسال"; }
+        } finally {
+          cSending = false;
+          if (isMuted()) updateMuteUI();
+          else if (Date.now() >= cCD) { btn.disabled = false; btn.textContent = "إرسال"; }
+        }
+      });
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) { if (adPend && !adLeft) { adLeft = true; adLeftAt = Date.now(); updAd(); } stopChat(); return; }
+        if (adPend && adLeft) {
+          var el = Date.now() - adLeftAt, pid = adPid; resetAd();
+          if (el < AD_SEC * 1000) setAdMsg("لم يُحتسب الإعلان: يجب البقاء داخله 7 ثوانٍ على الأقل.", true);
+          else {
+            var d = load(), me = pid && d.currentId === pid ? d.players[pid] : null;
+            if (me) {
+              if (me.day !== dayKey()) { me.day = dayKey(); me.ads = 0; }
+              if ((Number(me.ads) || 0) >= LIMIT) setAdMsg("وصلت للحد اليومي (" + LIMIT + ").", false);
+              else {
+                var pts = pickPts(); me.ads = (Number(me.ads) || 0) + 1; me.points = (Number(me.points) || 0) + pts;
+                save(d); render(false); setAdMsg("تم احتساب +" + pts + " نقاط!", false); toast("حصلت على +" + pts + " نقاط");
+                sendTg("إعلان: " + me.name + " (ID: " + me.id + ") +" + pts + " | المجموع: " + me.points);
+              }
+            }
+          }
+        }
+        if (load().currentId && navigator.onLine) { syncDb(false); startChat(); }
+      });
+
+      $("retryBtn").onclick = function () { checkOnline(); syncDb(true); startChat(); };
+      window.addEventListener("online", function () { checkOnline(); syncDb(true); startChat(); });
+      window.addEventListener("offline", function () { checkOnline(); stopChat(); });
+      checkOnline(); render(true);
+      if (load().currentId) { syncDb(true); startDbLoop(); startChat(); }
+    })();
+  </script>
+</body>
+</html>
