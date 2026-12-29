@@ -1,0 +1,22 @@
+{
+  "name": "SNIPEX",
+  "short_name": "SNIPEX",
+  "description": "شاهد إعلانات واجمع النقاط واربح جوائز Blood Strike",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0b0d",
+  "theme_color": "#ff1e2d",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "1798523281732.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "1798523281732.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
