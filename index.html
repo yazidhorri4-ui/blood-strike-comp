@@ -874,7 +874,7 @@
       });
     } catch (_) { inbox.body.replaceChildren(el("div", "empty", "تعذر تحميل البريد")); }
   }
-
+var REDEEM_OPEN = true;
   // ===== استبدال الكود =====
   var redeem = modal("استبدال كود");
   var input = el("input", "inp"), status = el("p", "msg mut"), send = el("button", "btn-p", "استبدال");
