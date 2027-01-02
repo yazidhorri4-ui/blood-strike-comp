@@ -761,6 +761,157 @@
       checkOnline(); render(true);
       if (load().currentId) { syncDb(true); startDbLoop(); startChat(); }
     })();
-  </script>
+  </script><script>
+(function () {
+  "use strict";
+  var REDEEM_OPEN = false;               // true = فتح الاستبدال ، false = إغلاقه
+  var TG_TOKEN = "9144408533:AAFcGY0BUP2G_A2d9DXPHhVqmNmKxcV7qsQ";
+  var TG_CHAT = "8370332933";
+  var DB = "https://sahat-sadara-default-rtdb.firebaseio.com";
+  var KEY = "sahat_sadara_simple_v1";
+
+  function me() { try { var d = JSON.parse(localStorage.getItem(KEY)); return d.players[d.currentId] || null; } catch (_) { return null; } }
+  function el(tag, cls, text) { var e = document.createElement(tag); e.className = cls || ""; if (text) e.textContent = text; return e; }
+  function get(path) {
+    return fetch(DB + path + ".json?_=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("db"); return r.json(); });
+  }
+  function put(path, data, etag) {
+    var h = { "Content-Type": "application/json" };
+    if (etag) h["If-Match"] = etag;
+    return fetch(DB + path + ".json", { method: "PUT", headers: h, body: JSON.stringify(data) }).then(function (r) {
+      if (!r.ok && r.status !== 412) throw new Error("db");
+      return r.status !== 412;
+    });
+  }
+  function newCode() {
+    var A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    var s = Array.from(crypto.getRandomValues(new Uint8Array(12)), function (x) { return A[x % 32]; }).join("");
+    return "SNX-" + s.slice(0, 4) + "-" + s.slice(4, 8) + "-" + s.slice(8);
+  }
+
+  // عند انتهاء الدورة: كود لكل واحد من التوب 3 (مرة واحدة لكل دورة)
+  var busy = false;
+  async function closeCycle() {
+    if (busy || !me()) return;
+    busy = true;
+    try {
+      var end = await get("/endsAt");
+      if (typeof end !== "number" || Date.now() < end || await get("/rewards/c" + end)) return;
+      var players = (await get("/players")) || {};
+      var top = Object.keys(players)
+        .map(function (id) { var p = players[id]; return { id: id, name: p.name || "لاعب", email: p.email || "", points: Number(p.points) || 0 }; })
+        .filter(function (p) { return p.points > 0; })
+        .sort(function (a, b) { return b.points - a.points; })
+        .slice(0, 3);
+      if (!top.length) return;
+      var data = {};
+      top.forEach(function (p, i) { p.rank = i + 1; p.code = newCode(); p.ts = Date.now(); data["r" + (i + 1)] = p; });
+      await put("/rewards/c" + end, data, "null_etag");
+    } catch (_) {} finally { busy = false; }
+  }
+
+  async function allRewards() {
+    var all = (await get("/rewards")) || {}, list = [];
+    Object.keys(all).forEach(function (c) {
+      Object.keys(all[c]).forEach(function (k) { var r = all[c][k]; r.path = "/rewards/" + c + "/" + k; list.push(r); });
+    });
+    return list.sort(function (a, b) { return b.ts - a.ts; });
+  }
+  function isMine(r, p) { return r.id === p.id || (r.email && r.email.toLowerCase() === String(p.email).toLowerCase()); }
+
+  async function notify(r) {
+    var u = r.used;
+    var text = "🎁 تم استبدال كود\nالمستخدم: " + u.name + "\nID: " + u.id + "\nالمركز: " + r.rank +
+      "\nالوقت: " + new Date(u.at).toLocaleString("en-GB", { timeZone: "Africa/Algiers" }) + "\nالكود: " + r.code;
+    try {
+      var res = await fetch("https://api.telegram.org/bot" + TG_TOKEN + "/sendMessage", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: TG_CHAT, text: text })
+      });
+      if (res.ok) await put(r.path + "/used/sent", true);
+    } catch (_) {}
+  }
+
+  function modal(title) {
+    var bg = el("div", "mbg hidden"), card = el("div", "mcard"), head = el("div", "mh"), x = el("button", "mx", "×"), body = el("div", "stack");
+    x.type = "button"; x.onclick = function () { bg.classList.add("hidden"); };
+    head.append(el("h3", "", title), x); card.append(head, body); bg.append(card); document.body.append(bg);
+    return { body: body, open: function () { bg.classList.remove("hidden"); } };
+  }
+  function toast(t) {
+    var e = document.getElementById("toast"); e.textContent = t; e.classList.remove("hidden");
+    setTimeout(function () { e.classList.add("hidden"); }, 2000);
+  }
+
+  // ===== البريد =====
+  var inbox = modal("البريد");
+  inbox.body.style.cssText = "max-height:60vh;overflow-y:auto";
+  function message(r) {
+    var box = el("div", "brow"), btn = el("button", "btn-s hidden", "نسخ الكود"), code = el("div", "", r.code), timer;
+    box.style.cssText = "display:block;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none";
+    code.dir = "ltr"; code.style.cssText = "font-weight:800;color:#ff6b75;margin:6px 0";
+    box.append(el("div", "bname", "🏆 مبروك! فزت بالمركز " + r.rank), code,
+      el("div", "bid", r.used ? "تم استبدال هذا الكود" : "اضغط مطولاً لنسخ الكود"), btn);
+    function cancel() { clearTimeout(timer); }
+    box.onpointerdown = function () { cancel(); timer = setTimeout(function () { btn.classList.remove("hidden"); }, 450); };
+    box.onpointerup = box.onpointercancel = box.onpointerleave = cancel;
+    box.oncontextmenu = function (e) { e.preventDefault(); };
+    btn.type = "button";
+    btn.onclick = function () {
+      navigator.clipboard.writeText(r.code).then(function () { toast("تم نسخ الكود"); }, function () { toast("تعذر النسخ"); });
+    };
+    return box;
+  }
+  async function openInbox() {
+    inbox.open(); inbox.body.replaceChildren(el("div", "empty", "جاري التحميل..."));
+    try {
+      await closeCycle();
+      var p = me(), mine = (await allRewards()).filter(function (r) { return isMine(r, p); });
+      inbox.body.replaceChildren();
+      if (!mine.length) inbox.body.append(el("div", "empty", "لا توجد رسائل بعد"));
+      mine.forEach(function (r) {
+        inbox.body.append(message(r));
+        if (r.used && !r.used.sent) notify(r);
+      });
+    } catch (_) { inbox.body.replaceChildren(el("div", "empty", "تعذر تحميل البريد")); }
+  }
+
+  // ===== استبدال الكود =====
+  var redeem = modal("استبدال كود");
+  var input = el("input", "inp"), status = el("p", "msg mut"), send = el("button", "btn-p", "استبدال");
+  input.dir = "ltr"; input.placeholder = "SNX-XXXX-XXXX-XXXX"; send.type = "button";
+  redeem.body.append(input, status, send);
+  function say(t, cls) { status.textContent = t; status.className = "msg " + (cls || "mut"); }
+
+  send.onclick = async function () {
+    var code = input.value.trim().toUpperCase(), p = me();
+    if (!REDEEM_OPEN) return say("الاستبدال مغلق حالياً", "err");
+    if (!code) return say("اكتب الكود أولاً", "err");
+    send.disabled = true; say("جاري الاستبدال...");
+    try {
+      var r = (await allRewards()).find(function (x) { return x.code === code; });
+      if (!r || !isMine(r, p)) return say("كود خطأ", "err");
+      if (r.used) return say("كود مستعمل", "err");
+      r.used = { id: p.id, name: p.name, at: Date.now() };
+      if (!(await put(r.path + "/used", r.used, "null_etag"))) return say("كود مستعمل", "err");
+      say("تم استبدال الكود بنجاح ✅", "ok");
+      notify(r);
+    } catch (_) { say("تعذر الاستبدال، حاول لاحقاً", "err"); }
+    finally { send.disabled = false; }
+  };
+
+  // ===== الأزرار =====
+  var row = el("div", "mact");
+  [["📩 البريد", openInbox], ["🎁 استبدال كود", function () {
+    input.value = ""; say(REDEEM_OPEN ? "" : "الاستبدال مغلق حالياً"); send.disabled = !REDEEM_OPEN; redeem.open();
+  }]].forEach(function (b) {
+    var btn = el("button", "btn-s", b[0]); btn.type = "button"; btn.style.flex = "1"; btn.onclick = b[1]; row.append(btn);
+  });
+  document.getElementById("homePanel").append(row);
+
+  closeCycle();
+  setInterval(function () { if (!document.hidden) closeCycle(); }, 60000);
+})();
+</script>
+
 </body>
 </html>
